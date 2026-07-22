@@ -3,9 +3,14 @@
 > 把「金融級產品需求文件」的方法論，工程化成一組 Claude Skills。
 > 從一句想法，到工程師能直接開發、QA 能直接寫測試的施工藍圖。
 
+## 🔗 線上看成品（不用下載）
+
+- [交易所提現模組 PRD](https://skinnerlee1225.github.io/enterprise-prd-toolkit/examples/cex-withdrawal-prd.html)
+- [自營交易挑戰賽 PRD](https://skinnerlee1225.github.io/enterprise-prd-toolkit/examples/abc-prop-challenge-prd.html)
+
 這不是又一個「PRD 產生器」。這是一位有 17 年跨境 fintech 產品經驗的產品負責人，
 把自己在數位錢包、交易所、KYC/風控、數位銀行 U 卡上累積的判斷，
-萃取成三個可重用、會互相接力的 Claude Skills。
+萃取成四個可重用、會互相接力的 Claude Skills。
 
 差別在細節：**equity-based 回撤、三級金額審核、Maker-Checker 四眼覆核、
 反洗錢來源評分、複式記帳冪等**——這些不是通用範本會有的東西，
@@ -93,7 +98,7 @@ Out of Scope）與後台安全基礎版，快速產出。與企業版共用一�
 2. 把該資料夾（含 `SKILL.md`）放進你的 Claude Skills 位置
 3. 在對話中觸發——例如「幫我寫一份提現功能的 PRD」，企業版會自動接手
 
-三個 skill 可以獨立使用，也可以照上面的接力關係組合。
+四個 skill 可以獨立使用，也可以照上面的接力關係組合。
 
 ---
 
