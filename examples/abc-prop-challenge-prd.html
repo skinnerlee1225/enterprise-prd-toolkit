@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABC 自營交易挑戰賽 — 產品需求文件（企業版）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14171c; --ink-soft:#3a4149; --line:#d9dee5; --line-soft:#e9edf2;
+    --paper:#f7f5f0; --card:#ffffff;
+    --accent:#0b6b5e; --accent-soft:#e0f0ec;
+    --danger:#a8341f; --danger-soft:#f6e3de;
+    --warn:#8a5a00; --warn-soft:#f6ecd6;
+    --must:#0b6b5e; --p0:#a8341f;
+    --mono:'JetBrains Mono',monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:'Noto Sans TC',sans-serif; font-size:19px; line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1000px; margin:0 auto; padding:0 28px 120px;}
+
+  /* ---- cover ---- */
+  header.cover{
+    padding:76px 28px 52px; max-width:1000px; margin:0 auto;
+    border-bottom:3px solid var(--ink);
+  }
+  .kicker{
+    font-family:var(--mono); font-size:14px; letter-spacing:.22em;
+    text-transform:uppercase; color:var(--accent); font-weight:600; margin:0 0 18px;
+  }
+  h1.title{
+    font-family:'Noto Serif TC',serif; font-weight:900; font-size:52px;
+    line-height:1.18; margin:0 0 14px; letter-spacing:-.5px;
+  }
+  .subtitle{font-size:22px; color:var(--ink-soft); margin:0; font-weight:500;}
+
+  /* ---- section headings ---- */
+  h2{
+    font-family:'Noto Serif TC',serif; font-weight:900; font-size:34px;
+    margin:72px 0 8px; padding-top:22px; border-top:2px solid var(--ink);
+    line-height:1.25; scroll-margin-top:20px;
+  }
+  h2 .num{color:var(--accent); font-family:var(--mono); font-size:22px; margin-right:12px; font-weight:600;}
+  h3{font-family:'Noto Serif TC',serif; font-weight:700; font-size:25px; margin:40px 0 10px; line-height:1.35;}
+  h4{font-size:20px; font-weight:700; margin:26px 0 8px; color:var(--ink);}
+  p{margin:12px 0;}
+  strong{font-weight:700;}
+  code{font-family:var(--mono); font-size:.86em; background:#eef1f4; padding:2px 7px; border-radius:5px; color:#2b3138;}
+
+  /* ---- tables ---- */
+  .tbl-wrap{overflow-x:auto; margin:18px 0;}
+  table{border-collapse:collapse; width:100%; font-size:16.5px; background:var(--card); line-height:1.65;}
+  th,td{border:1px solid var(--line); padding:11px 13px; text-align:left; vertical-align:top;}
+  th{background:#1c2127; color:#fff; font-weight:600; font-size:15px; letter-spacing:.02em;}
+  tbody tr:nth-child(even){background:#faf9f6;}
+  td.mono,th.mono{font-family:var(--mono); font-size:14.5px; white-space:nowrap;}
+
+  /* ---- callouts ---- */
+  .box{border-radius:10px; padding:18px 22px; margin:22px 0; border:1px solid var(--line);}
+  .box p:first-child{margin-top:0;} .box p:last-child{margin-bottom:0;}
+  .box.assume{background:var(--warn-soft); border-color:#e4c98a;}
+  .box.decision{background:var(--accent-soft); border-color:#a9d6cc;}
+  .box.danger{background:var(--danger-soft); border-color:#e0a999;}
+  .box .lbl{font-family:var(--mono); font-size:12.5px; letter-spacing:.16em; text-transform:uppercase; font-weight:600; display:block; margin-bottom:6px;}
+  .box.assume .lbl{color:var(--warn);}
+  .box.decision .lbl{color:var(--accent);}
+  .box.danger .lbl{color:var(--danger);}
+
+  /* ---- pills ---- */
+  .pill{display:inline-block; font-family:var(--mono); font-size:12.5px; font-weight:600; padding:2px 9px; border-radius:20px; letter-spacing:.03em; white-space:nowrap;}
+  .pill.p0{background:var(--danger); color:#fff;}
+  .pill.p1{background:var(--warn); color:#fff;}
+  .pill.p2{background:#5b6570; color:#fff;}
+  .pill.must{background:var(--must); color:#fff;}
+  .pill.should{background:#3d6ea8; color:#fff;}
+  .pill.open{background:#fff; color:var(--warn); border:1.5px solid var(--warn);}
+
+  /* ---- TOC ---- */
+  nav.toc{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:26px 30px; margin:44px 0;}
+  nav.toc h3{margin:0 0 14px; font-size:19px; font-family:'Noto Sans TC'; color:var(--accent); letter-spacing:.04em;}
+  nav.toc ol{margin:0; padding-left:0; list-style:none; columns:2; column-gap:44px;}
+  nav.toc li{margin:5px 0; font-size:16px; break-inside:avoid;}
+  nav.toc a{color:var(--ink-soft); text-decoration:none; border-bottom:1px solid transparent;}
+  nav.toc a:hover{color:var(--accent); border-bottom-color:var(--accent);}
+  nav.toc .n{font-family:var(--mono); font-size:13px; color:var(--accent); margin-right:8px;}
+
+  .meta-grid{width:100%;}
+  .meta-grid th{width:190px; background:#2b3138;}
+
+  .flow{font-family:var(--mono); font-size:15px; background:#1c2127; color:#e8eef0; padding:22px 24px; border-radius:10px; overflow-x:auto; line-height:1.9; margin:20px 0;}
+  .flow .a{color:#5fd0bd;} .flow .d{color:#f0a58e;} .flow .m{color:#9fb4c4;}
+
+  ul.tight{margin:10px 0; padding-left:24px;} ul.tight li{margin:5px 0;}
+  hr{border:none; border-top:1px solid var(--line); margin:40px 0;}
+  .foot{margin-top:80px; padding-top:24px; border-top:2px solid var(--ink); font-size:15px; color:var(--ink-soft); font-family:var(--mono);}
+  .ac-then{margin:2px 0;}
+  @media(max-width:680px){
+    body{font-size:18px;} h1.title{font-size:38px;} h2{font-size:27px;} nav.toc ol{columns:1;}
+    .wrap{padding:0 18px 80px;} header.cover{padding:52px 18px 40px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <p class="kicker">Product Requirements Document · Enterprise</p>
+  <h1 class="title">ABC 自營交易挑戰賽</h1>
+  <p class="subtitle">Prop Trading Challenge — 系統邏輯、產品規格、風險與後台控制</p>
+</header>
+
+<div class="wrap">
+
+<nav class="toc">
+  <h3>目錄</h3>
+  <ol>
+    <li><span class="n">01</span><a href="#s1">文件資訊</a></li>
+    <li><span class="n">02</span><a href="#s2">Executive Summary</a></li>
+    <li><span class="n">03</span><a href="#s3">背景與問題定義</a></li>
+    <li><span class="n">04</span><a href="#s4">產品目標與成功指標</a></li>
+    <li><span class="n">05</span><a href="#s5">使用者與使用情境</a></li>
+    <li><span class="n">06</span><a href="#s6">Scope 管理</a></li>
+    <li><span class="n">07</span><a href="#s7">Assumptions / Open Questions / Decision Log</a></li>
+    <li><span class="n">08</span><a href="#s8">Dependencies</a></li>
+    <li><span class="n">09</span><a href="#s9">Roles &amp; Permissions</a></li>
+    <li><span class="n">10</span><a href="#s10">後台安全控制清單（金融級）</a></li>
+    <li><span class="n">11</span><a href="#s11">Functional Requirements</a></li>
+    <li><span class="n">12</span><a href="#s12">User Flow</a></li>
+    <li><span class="n">13</span><a href="#s13">Screen / System States</a></li>
+    <li><span class="n">14</span><a href="#s14">Data &amp; Integration</a></li>
+    <li><span class="n">15</span><a href="#s15">Non-functional Requirements</a></li>
+    <li><span class="n">16</span><a href="#s16">Analytics &amp; Observability</a></li>
+    <li><span class="n">17</span><a href="#s17">Risk &amp; Mitigation</a></li>
+    <li><span class="n">18</span><a href="#s18">Rollout / Migration / Rollback</a></li>
+    <li><span class="n">19</span><a href="#s19">MVP / Roadmap / Complexity</a></li>
+    <li><span class="n">20</span><a href="#s20">UAT &amp; Release Readiness</a></li>
+  </ol>
+</nav>
+
+<div class="box assume">
+  <span class="lbl">本文件的假設前提</span>
+  <p>本 PRD 處於初稿探索階段，部分規格尚未由需求方最終定案。所有未確認的規格值，一律標記為 <span class="pill open">Assumption</span> 或 <span class="pill open">Open Question</span>，不虛構為既定事實。實務落地前，這些項目需經產品、風控、法遵確認。</p>
+</div>
+
+<!-- ============ 1 ============ -->
+<h2 id="s1"><span class="num">01</span>文件資訊</h2>
+<div class="tbl-wrap">
+<table class="meta-grid">
+  <tr><th>Document Title</th><td>ABC 自營交易挑戰賽 — 產品需求文件</td></tr>
+  <tr><th>Owner</th><td>Product（本文件作者，扮演 Product Owner）</td></tr>
+  <tr><th>Status</th><td>Draft</td></tr>
+  <tr><th>Version</th><td>v0.1</td></tr>
+  <tr><th>Reviewers</th><td>Engineering · QA · Risk/Compliance · Ops · Marketing</td></tr>
+  <tr><th>Target Release</th><td><span class="pill open">TBD</span>（依法遵定性結果，見 §07）</td></tr>
+  <tr><th>Related Documents</th><td>交易平台 API Spec（MT4/MT5）· KYC/AML 政策 · 風控引擎 TDD（待建）</td></tr>
+  <tr><th>Decision Log</th><td>見 §07，共 8 項 P0 決策</td></tr>
+</table>
+</div>
+
+<!-- ============ 2 ============ -->
+<h2 id="s2"><span class="num">02</span>Executive Summary</h2>
+<p><strong>解決什麼問題：</strong>ABC 是持牌券商，希望以「交易挑戰賽」低成本、規模化地<strong>篩選出真正有紀律的交易者</strong>，讓通過者操作模擬資金；其中表現最穩定者，才由公司以真實資金對沖其交易，形成一條「篩選 → 資助 → 分潤」的獲客與人才漏斗。</p>
+<p><strong>目標使用者：</strong>散戶交易者（想證明實力、換取資金者）為主；內部風控、財務、營運為後台使用者。</p>
+<p><strong>為什麼現在做：</strong>Prop challenge 是券商拓展交易者基數、同時控制自身資金風險的成熟模式；ABC 具持牌與交易基礎設施，具備切入條件。</p>
+<p><strong>本期核心交付：</strong>① 挑戰賽規則引擎（獲利目標、雙重回撤、最少交易日、一致性規則）② 即時風控與自動強平 ③ 交易者進度儀表板 ④ 反濫用機制 ⑤ 金融級後台。</p>
+
+<!-- ============ 3 ============ -->
+<h2 id="s3"><span class="num">03</span>背景與問題定義</h2>
+<h4>問題陳述</h4>
+<div class="flow">
+<span class="m">[持牌券商 ABC]</span> 在 <span class="a">[想擴大優質交易者基數、但不願承擔未經驗證交易者的資金風險]</span> 的情境下，
+因為 <span class="d">[缺乏一套可規模化、可量化、防濫用的交易者篩選機制]</span>，
+目前無法有效完成 <span class="a">[以可控成本篩出並資助真正有紀律的交易者]</span>，
+導致 <span class="d">[資金風險難控、獲客成本高、無法系統性辨識人才]</span>。
+</div>
+<h4>不處理的代價</h4>
+<ul class="tight">
+  <li>若直接給真實資金，未驗證交易者的爆倉風險由券商全額承擔。</li>
+  <li>若無量化規則，篩選淪為主觀，無法規模化，也難防對沖套利濫用。</li>
+</ul>
+<div class="box assume"><span class="lbl">Assumption</span><p>假設 ABC 既有 MT4/MT5 交易環境可供接入，挑戰帳戶以此開設。此為題目未明示的技術前提。</p></div>
+
+<!-- ============ 4 ============ -->
+<h2 id="s4"><span class="num">04</span>產品目標與成功指標</h2>
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th>指標</th><th>定義</th><th>Baseline</th><th>Target</th><th>Window</th><th>分類</th></tr></thead>
+  <tbody>
+    <tr><td>挑戰通過率</td><td>通過 Phase 1+2 / 購買數</td><td class="mono">TBD</td><td class="mono">8–12%</td><td>月</td><td>Product</td></tr>
+    <tr><td>資助交易者存活率</td><td>資助後 3 個月仍未違規比例</td><td class="mono">TBD</td><td class="mono">≥ 40%</td><td>季</td><td>Risk</td></tr>
+    <tr><td>對沖淨損益</td><td>真實對沖優質交易者的淨結果</td><td class="mono">TBD</td><td class="mono">&gt; 0</td><td>季</td><td>Business</td></tr>
+    <tr><td>濫用攔截率</td><td>被反濫用系統攔下的可疑帳戶占比</td><td class="mono">TBD</td><td class="mono">監控</td><td>週</td><td>Compliance</td></tr>
+    <tr><td>強平延遲 P95</td><td>觸線到強平完成的延遲</td><td class="mono">—</td><td class="mono">&lt; 500ms</td><td>即時</td><td>Latency</td></tr>
+    <tr><td>違規判定爭議率</td><td>用戶申訴違規判定 / 總違規數</td><td class="mono">TBD</td><td class="mono">&lt; 3%</td><td>月</td><td>Support</td></tr>
+  </tbody>
+</table>
+</div>
+<p>通過率的 Target 直接連動商業模式：太高則對沖端資金壓力大，太低則傷口碑與轉換。列入 Open Questions 待定案。</p>
+
+<!-- ============ 5 ============ -->
+<h2 id="s5"><span class="num">05</span>使用者與使用情境</h2>
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th>User Type</th><th>目標</th><th>痛點</th><th>頻率</th><th>主要權限</th></tr></thead>
+  <tbody>
+    <tr><td>挑戰者（散戶）</td><td>通過挑戰、取得資助與分潤</td><td>規則不透明、怕被判定不公</td><td>每日</td><td>交易、查看自身進度</td></tr>
+    <tr><td>資助交易者</td><td>穩定操作、領取分潤</td><td>回撤規則嚴、怕誤觸</td><td>每日</td><td>交易、查看帳戶與分潤</td></tr>
+    <tr><td>風控人員</td><td>監控違規與濫用、審核</td><td>跨帳戶關聯難察覺</td><td>每日</td><td>監控、凍結、覆核</td></tr>
+    <tr><td>財務人員</td><td>處理挑戰費與 payout</td><td>詐退款、對帳</td><td>每日</td><td>出金提交（需覆核）</td></tr>
+    <tr><td>營運/客服</td><td>處理申訴與帳戶問題</td><td>爭議判定舉證</td><td>每日</td><td>唯讀 + 建案</td></tr>
+  </tbody>
+</table>
+</div>
+<h4>主要情境：挑戰者觸及最大單日回撤</h4>
+<ul class="tight">
+  <li><strong>Actor：</strong>挑戰者　<strong>Trigger：</strong>持倉浮虧使當日權益跌破 5% 上限</li>
+  <li><strong>Preconditions：</strong>帳戶處於 Phase 1、當日尚未違規</li>
+  <li><strong>Main Flow：</strong>系統即時偵測 → 觸線瞬間強制平倉 → 標記當日違規 → 帳戶失敗 → 通知</li>
+  <li><strong>Success Outcome：</strong>違規當下權益快照留存，帳戶狀態轉為 Failed，用戶看到明確原因</li>
+  <li><strong>Failure Outcome（系統面）：</strong>強平延遲導致超額虧損 → 由券商吸收 → 觸發告警</li>
+</ul>
+
+<!-- ============ 6 ============ -->
+<h2 id="s6"><span class="num">06</span>Scope 管理</h2>
+<h3>In Scope（MVP）</h3>
+<ul class="tight">
+  <li>兩階段挑戰（Challenge → Verification）→ 模擬資助帳戶</li>
+  <li>規則引擎：獲利目標、最大單日回撤、最大總回撤、最少交易日、一致性規則</li>
+  <li>即時風控與 tick 級自動強平</li>
+  <li>交易者進度儀表板（唯讀鏡像後端）</li>
+  <li>反濫用：KYC 綁定、跨帳戶對沖偵測</li>
+  <li>金融級後台（§10）與行銷著陸頁</li>
+</ul>
+<h3>Out of Scope（本期不做）</h3>
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th>不做的項目</th><th>原因 / 移至</th></tr></thead>
+  <tbody>
+    <tr><td>真實資金直接發放給挑戰者</td><td>採「模擬資助 + 內部對沖優質者」模式，見 D-01</td></tr>
+    <tr><td>自動化對沖決策（ML 選人）</td><td>Phase 3；初期人工 + 規則</td></tr>
+    <tr><td>多資產類別（股票/期權）</td><td>MVP 限題目情境的交易品項</td></tr>
+    <tr><td>聯盟行銷 / 推薦分潤</td><td>Phase 2</td></tr>
+    <tr><td>行動 App 原生版</td><td>MVP 為 Web RWD</td></tr>
+  </tbody>
+</table>
+</div>
+<h3>Phase Boundary</h3>
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th>階段</th><th>包含</th><th>不包含</th></tr></thead>
+  <tbody>
+    <tr><td><strong>MVP</strong></td><td>規則引擎 · 即時強平 · 儀表板 · 基礎反濫用 · 後台</td><td>ML 選人 · 多資產 · 推薦分潤</td></tr>
+    <tr><td><strong>Phase 2</strong></td><td>推薦分潤 · 進階濫用偵測（跨券商）· 帳戶擴容規則</td><td>全自動對沖決策</td></tr>
+    <tr><td><strong>Phase 3</strong></td><td>ML 交易者評分 · 多資產 · 原生 App</td><td>—</td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ============ 7 ============ -->
+<h2 id="s7"><span class="num">07</span>Assumptions / Open Questions / Decision Log</h2>
+<h3>Decision Log（8 項 P0 已拍板）</h3>
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th class="mono">ID</th><th>決策</th><th>選擇</th><th>理由</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">D-01</td><td>資助帳戶性質</td><td>模擬資助 + 篩出優質者才真實對沖</td><td>純真錢資金風險過高；模擬先行可控</td></tr>
+    <tr><td class="mono">D-02</td><td>產品定位</td><td>篩選真實交易者（非純收費）</td><td>純收費模式對持牌券商聲譽有害</td></tr>
+    <tr><td class="mono">D-03</td><td>回撤基準</td><td>Equity-based（含未平倉浮虧）</td><td>才擋得住抱單賭反彈</td></tr>
+    <tr><td class="mono">D-04</td><td>強平時機</td><td>Tick 級即時強平</td><td>不留延遲空間讓帳戶爆超限額</td></tr>
+    <tr><td class="mono">D-05</td><td>達標與違規同時觸發</td><td>違規優先於達標</td><td>風控從嚴</td></tr>
+    <tr><td class="mono">D-06</td><td>群帳號對沖</td><td>KYC 綁定 + 跨帳戶反向持倉偵測 + 條款明禁</td><td>Prop 產業頭號濫用</td></tr>
+    <tr><td class="mono">D-07</td><td>一致性規則</td><td>納入：單日獲利 ≤ 總獲利 40%</td><td>防「一把梭」與銅板 farming</td></tr>
+    <tr><td class="mono">D-08</td><td>單日切分時區</td><td>伺服器 UTC 午夜，明揭於規則</td><td>避免跨時區「今天」爭議</td></tr>
+  </tbody>
+</table>
+</div>
+<h3>Open Questions（需甲方/法遵定案）</h3>
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th class="mono">ID</th><th>問題</th><th>Owner</th><th>暫定假設</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">Q-01</td><td>持牌框架下「挑戰費」的法律定性？是否構成受規管勸誘？</td><td>法遵</td><td>先過法遵再上線（kill switch 級）</td></tr>
+    <tr><td class="mono">Q-02</td><td>帳戶規模級距與挑戰費定價？</td><td>Product/財務</td><td>$10k–$100k 四級（Assumption）</td></tr>
+    <tr><td class="mono">Q-03</td><td>分潤比例與首次 payout 時點？</td><td>財務</td><td>80/20、首次 payout 30 日（Assumption）</td></tr>
+    <tr><td class="mono">Q-04</td><td>通過退挑戰費政策？</td><td>Product</td><td>通過後首次 payout 時退（Assumption）</td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ============ 8 ============ -->
+<h2 id="s8"><span class="num">08</span>Dependencies</h2>
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th>類型</th><th>依賴</th><th>風險 / Fallback</th></tr></thead>
+  <tbody>
+    <tr><td>內部</td><td>MT4/MT5 交易平台即時行情與持倉 feed</td><td>feed 中斷 → 風控暫停開新倉 + 告警</td></tr>
+    <tr><td>內部</td><td>KYC/AML 系統</td><td>未過 KYC 不得參加挑戰、不得出金</td></tr>
+    <tr><td>外部</td><td>金流 / 收單（挑戰費）</td><td>支援退款爭議流程</td></tr>
+    <tr><td>外部</td><td>對沖流動性提供方（優質交易者真實對沖）</td><td>對沖端不可用 → 維持模擬、延後對沖</td></tr>
+    <tr><td>法遵</td><td>各營運區監管框架</td><td>未定區暫不開放（geo-block）</td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ============ 9 ============ -->
+<h2 id="s9"><span class="num">09</span>Roles &amp; Permissions</h2>
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th>操作</th><th>挑戰者</th><th>風控</th><th>財務</th><th>客服</th></tr></thead>
+  <tbody>
+    <tr><td>交易（自身帳戶）</td><td>✅</td><td>—</td><td>—</td><td>—</td></tr>
+    <tr><td>查看自身進度</td><td>✅</td><td>✅</td><td>✅</td><td>✅ 唯讀</td></tr>
+    <tr><td>凍結帳戶</td><td>—</td><td>✅ 提交</td><td>—</td><td>—</td></tr>
+    <tr><td>改風控參數</td><td>—</td><td>✅ 提交（需覆核）</td><td>—</td><td>—</td></tr>
+    <tr><td>出金 / payout</td><td>申請</td><td>—</td><td>✅ 提交（需覆核）</td><td>—</td></tr>
+    <tr><td>覆核（四眼）</td><td>—</td><td>✅ 覆核他人</td><td>✅ 覆核他人</td><td>—</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="box decision"><span class="lbl">角色邊界</span><p>本節定義「誰能做什麼」屬產品要求；具體權限儲存、快取與 Session 實作屬工程技術決策，不在此指定。高風險操作一律套用 §10 的 Maker-Checker。</p></div>
+
+<!-- ============ 10 ============ -->
+<h2 id="s10"><span class="num">10</span>後台安全控制清單（金融級）</h2>
+<p>本產品含出金、參數變更、帳戶凍結等高風險後台操作，§10 為強制項。</p>
+<h4>存取層 / 身分驗證層</h4>
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th>控制</th><th>規格</th></tr></thead>
+  <tbody>
+    <tr><td>IP 白名單</td><td>後台僅限公司固定 IP + VPN 網段</td></tr>
+    <tr><td>地理封鎖</td><td>封鎖營運國以外登入來源，例外走申請</td></tr>
+    <tr><td>2FA / GA 綁定</td><td>全後台強制 TOTP（Google Authenticator），首次登入強制綁定</td></tr>
+    <tr><td>登入錯誤凍結</td><td>連續 5 次失敗 → 凍結 30 分鐘 + 通知本人與安全團隊</td></tr>
+    <tr><td>Session 政策</td><td>閒置 15 分登出、絕對逾時 8 小時、同帳號新登入踢舊</td></tr>
+  </tbody>
+</table>
+</div>
+<h4>操作授權層（金融後台核心）</h4>
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th>控制</th><th>規格</th></tr></thead>
+  <tbody>
+    <tr><td>高風險二次驗證</td><td>出金、改風控參數、改權限需再輸入 OTP</td></tr>
+    <tr><td><strong>Maker-Checker 四眼</strong></td><td>出金、參數變更、權限授予採雙人覆核，提交者不得自審</td></tr>
+    <tr><td><strong>覆核門檻</strong></td><td>payout 金額 ≥ 門檻、或風險等級 High 強制進覆核佇列</td></tr>
+    <tr><td>覆核 SLA</td><td>覆核逾時告警升級，不自動放行</td></tr>
+  </tbody>
+</table>
+</div>
+<h4>稽核層</h4>
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th>控制</th><th>規格</th></tr></thead>
+  <tbody>
+    <tr><td>不可竄改 Audit Log</td><td>記操作者/時間/內容/來源 IP/前後值，寫入不可竄改儲存，留存符合金融法規</td></tr>
+    <tr><td>即時告警</td><td>出金、批次改動、權限變更即時告警至風控/安全</td></tr>
+    <tr><td>定期權限盤點</td><td>每季盤點；離職/轉調 24 小時內回收</td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ============ 11 ============ -->
+<h2 id="s11"><span class="num">11</span>Functional Requirements</h2>
+
+<h3>11.1 挑戰結構</h3>
+<div class="box assume"><span class="lbl">Assumption — 挑戰參數</span>
+<p>以下數值為業界常見設定的合理假設，非題目給定；上線前需風控校準。</p></div>
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th>階段</th><th>獲利目標</th><th>最大單日回撤</th><th>最大總回撤</th><th>最少交易日</th><th>時限</th></tr></thead>
+  <tbody>
+    <tr><td>Phase 1 挑戰</td><td class="mono">8%</td><td class="mono">5% (equity)</td><td class="mono">10% (equity)</td><td class="mono">5 天</td><td>無硬時限</td></tr>
+    <tr><td>Phase 2 驗證</td><td class="mono">5%</td><td class="mono">5% (equity)</td><td class="mono">10% (equity)</td><td class="mono">5 天</td><td>無硬時限</td></tr>
+    <tr><td>模擬資助</td><td>—</td><td class="mono">5% (equity)</td><td class="mono">10% (equity)</td><td>—</td><td>持續</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>11.2 商業規則</h3>
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th class="mono">Rule ID</th><th>規則</th><th>條件</th><th>系統行為</th><th>優先級</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">R-01</td><td>最大單日回撤</td><td>當日權益（含浮虧）自當日起點下跌 ≥ 5%</td><td>觸線瞬間強平所有持倉 + 標記違規 + 帳戶 Failed</td><td>最高</td></tr>
+    <tr><td class="mono">R-02</td><td>最大總回撤</td><td>權益自帳戶最高水位下跌 ≥ 10%</td><td>同 R-01</td><td>最高</td></tr>
+    <tr><td class="mono">R-03</td><td>單日起點定義</td><td>每日 UTC 00:00 重設當日起點權益</td><td>以 UTC 午夜權益為當日基準</td><td>高</td></tr>
+    <tr><td class="mono">R-04</td><td>獲利達標</td><td>權益達目標且滿足最少交易日與 R-06</td><td>階段通過，進入下一階段/資助</td><td>中</td></tr>
+    <tr><td class="mono">R-05</td><td>違規優先</td><td>同一 tick 同時滿足達標與違規</td><td>判違規（違規優先於達標）</td><td>最高</td></tr>
+    <tr><td class="mono">R-06</td><td>一致性規則</td><td>任一單日獲利 &gt; 當期總獲利 40%</td><td>不予通過，提示需更均衡</td><td>中</td></tr>
+    <tr><td class="mono">R-07</td><td>回撤基準</td><td>所有回撤計算</td><td>採 equity（含未平倉浮動損益），非 balance</td><td>高</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>11.3 Acceptance Criteria</h3>
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th class="mono">AC</th><th>Rule</th><th>Given / When / Then</th><th>Edge Cases</th><th>Pri</th></tr></thead>
+  <tbody>
+    <tr>
+      <td class="mono">AC-01</td><td>R-01</td>
+      <td><strong>Given</strong> 帳戶當日起點權益 10,000、單日上限 5%（=500）<br><strong>When</strong> 某 tick 使當前權益（含浮虧）跌至 9,499<br><strong>Then</strong> <div class="ac-then">① 該 tick 即時強平全部持倉</div><div class="ac-then">② 標記當日違規、帳戶轉 Failed</div><div class="ac-then">③ 儲存違規當下權益/持倉/價格快照</div><div class="ac-then">④ 推播通知並顯示失敗原因</div></td>
+      <td>剛好 =9,500（未跌破，不違規）；跳空一次跨過門檻；多倉同時浮虧</td>
+      <td><span class="pill must">Must</span></td>
+    </tr>
+    <tr>
+      <td class="mono">AC-02</td><td>R-05</td>
+      <td><strong>Given</strong> 帳戶尚差 1 即達獲利目標<br><strong>When</strong> 同一 tick 同時越過獲利目標與單日回撤上限（劇烈波動）<br><strong>Then</strong> <div class="ac-then">① 判定違規，不判達標</div><div class="ac-then">② 帳戶 Failed，記錄雙重觸發於稽核</div></td>
+      <td>達標與違規時間戳同毫秒；先達標後同 tick 回撤</td>
+      <td><span class="pill must">Must</span></td>
+    </tr>
+    <tr>
+      <td class="mono">AC-03</td><td>R-06</td>
+      <td><strong>Given</strong> 當期總獲利 800，其中某單日獲利 400<br><strong>When</strong> 帳戶權益達獲利目標、申請通過<br><strong>Then</strong> <div class="ac-then">① 計算 400 / 800 = 50% &gt; 40%</div><div class="ac-then">② 不予通過，提示一致性未達標</div></td>
+      <td>剛好 =40%（通過）；總獲利含已實現+未實現如何計（見 Open Q）</td>
+      <td><span class="pill must">Must</span></td>
+    </tr>
+    <tr>
+      <td class="mono">AC-04</td><td>R-03</td>
+      <td><strong>Given</strong> 用戶時區 UTC+8，當地 08:00<br><strong>When</strong> 到達 UTC 00:00<br><strong>Then</strong> <div class="ac-then">① 以該時刻權益重設當日起點</div><div class="ac-then">② 儀表板「當日回撤」歸零重算</div></td>
+      <td>UTC 午夜時仍有持倉浮虧；夏令時不影響（採 UTC）</td>
+      <td><span class="pill must">Must</span></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ============ 12 ============ -->
+<h2 id="s12"><span class="num">12</span>User Flow</h2>
+<div class="flow">
+<span class="m">購買挑戰</span> → KYC 驗證 → 開設挑戰帳戶（MT4/MT5）
+   → <span class="a">Phase 1 交易</span>
+        ├─ 達獲利目標 + 最少交易日 + 一致性 → <span class="a">Phase 2</span>
+        └─ 觸 R-01/R-02/R-06 → <span class="d">Failed（可重購）</span>
+   → <span class="a">Phase 2 驗證</span> → 通過 → <span class="a">模擬資助帳戶</span>
+   → 穩定表現 → 風控人工挑選 → <span class="a">真實對沖 + 分潤</span>
+                                     └─ 申請 payout → 財務提交 → <span class="m">四眼覆核</span> → 放款
+</div>
+
+<!-- ============ 13 ============ -->
+<h2 id="s13"><span class="num">13</span>Screen / System States</h2>
+<h4>交易者進度儀表板</h4>
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th>狀態</th><th>規格</th><th>觸發條件</th><th>資料來源</th></tr></thead>
+  <tbody>
+    <tr><td>空白</td><td>尚未開始交易的引導（如何達標、四條線說明）</td><td>帳戶剛開、無交易</td><td>帳戶服務</td></tr>
+    <tr><td>載入中</td><td>骨架屏，避免顯示過期數值</td><td>拉取即時權益中</td><td>—</td></tr>
+    <tr><td>正常</td><td>四條線即時距離：獲利/日回撤/總回撤/最少交易日</td><td>交易進行中</td><td>WebSocket 推送（唯讀鏡像）</td></tr>
+    <tr><td>預警</td><td>回撤達上限 80% 黃燈、95% 紅燈 + 推播</td><td>逼近 R-01/R-02</td><td>風控引擎</td></tr>
+    <tr><td>成功</td><td>階段通過、下一步指引</td><td>R-04 成立</td><td>規則引擎</td></tr>
+    <tr><td>失敗</td><td>明確標示踩了哪條線、當時數值、時間</td><td>R-01/02/06 成立</td><td>違規快照</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="box danger"><span class="lbl">關鍵一致性</span><p>前端所有回撤數值<strong>只做後端唯讀鏡像，絕不自行計算</strong>。後端風控引擎是唯一真相來源；否則會出現「畫面顯示安全卻被判失敗」的信任崩盤。</p></div>
+
+<!-- ============ 14 ============ -->
+<h2 id="s14"><span class="num">14</span>Data &amp; Integration Requirements</h2>
+<ul class="tight">
+  <li><strong>Source of Truth：</strong>權益、回撤、違規判定一律以風控引擎為準；儀表板為鏡像。</li>
+  <li><strong>精度：</strong>金額與比例計算精度、四捨五入規則需統一定義（<span class="pill open">Open Q</span>：小數位與捨入方向）。</li>
+  <li><strong>事件排序：</strong>行情 tick 需保序處理，避免亂序造成誤判；採單帳戶序列化。</li>
+  <li><strong>違規快照：</strong>每次判定存證（權益、持倉、價格、時間戳、規則 ID），留存符合金融法規。</li>
+  <li><strong>PII：</strong>KYC 資料加密儲存、最小揭露、後台脫敏顯示。</li>
+</ul>
+
+<!-- ============ 15 ============ -->
+<h2 id="s15"><span class="num">15</span>Non-functional Requirements</h2>
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th>類別</th><th>需求（可測量）</th></tr></thead>
+  <tbody>
+    <tr><td>Latency</td><td>觸線到強平完成 P95 &lt; 500ms；儀表板權益更新延遲 &lt; 1s</td></tr>
+    <tr><td>可用性</td><td>風控引擎交易時段可用性 ≥ 99.9%</td></tr>
+    <tr><td>一致性</td><td>強平與違規判定不可漏、不可重複（冪等）</td></tr>
+    <tr><td>Security</td><td>符合 §10 全部控制項</td></tr>
+    <tr><td>Audit</td><td>所有判定與後台操作可追溯，log 不可竄改</td></tr>
+    <tr><td>擴展性</td><td>支撐同時線上挑戰帳戶數 <span class="pill open">TBD</span>，設計需水平擴展</td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ============ 16 ============ -->
+<h2 id="s16"><span class="num">16</span>Analytics &amp; Observability</h2>
+<ul class="tight">
+  <li><strong>告警訊號：</strong>強平延遲超標、行情 feed 中斷、單日違規量異常暴增、對沖淨損益轉負。</li>
+  <li><strong>風險監控：</strong>跨帳戶反向持倉即時偵測、同 KYC 多帳戶、異常完美單向獲利樣態。</li>
+  <li><strong>Runbook：</strong>feed 中斷 → 暫停開新倉；引擎異常 → 凍結判定並人工複核；爭議 → 調違規快照。</li>
+  <li><strong>營運指標：</strong>通過率、存活率、爭議率即時看板。</li>
+</ul>
+
+<!-- ============ 17 ============ -->
+<h2 id="s17"><span class="num">17</span>Risk &amp; Mitigation</h2>
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th>風險 / 濫用</th><th>手法</th><th>對策</th><th>等級</th></tr></thead>
+  <tbody>
+    <tr><td><strong>群帳號對沖套利</strong></td><td>A 帳做多、B 帳做空，總有一邊過，payout &gt; 挑戰費即套利</td><td>KYC 綁定 + 跨帳戶反向持倉偵測 + 條款明禁 + 沒收</td><td><span class="pill p0">P0</span></td></tr>
+    <tr><td><strong>銅板 farming</strong></td><td>大量便宜帳戶各賭一把高槓桿，總有幾個過</td><td>一致性規則 R-06 + 單日獲利占比檢查</td><td><span class="pill p0">P0</span></td></tr>
+    <tr><td>跨券商對沖</td><td>挑戰帳戶對沖到別家真實帳戶，只取贏的腿</td><td>交易行為分析：抓「異常完美單向獲利」；Phase 2 跨源偵測</td><td><span class="pill p1">P1</span></td></tr>
+    <tr><td>新聞/滑價套利</td><td>demo 成交保證、真實不保證，賭高波動新聞</td><td>重大新聞前後 2 分鐘持倉不計/限制（<span class="pill open">Assumption</span>）</td><td><span class="pill p1">P1</span></td></tr>
+    <tr><td>退款詐騙</td><td>盜卡付費 → 通過 → 提領 → 挑戰費 chargeback</td><td>首次 payout 前強制 KYC + 挑戰費與 payout 清算隔離期</td><td><span class="pill p1">P1</span></td></tr>
+    <tr><td>強平延遲致超額虧損</td><td>系統延遲時帳戶爆超限額，差額券商吸收</td><td>tick 級強平 + 延遲告警 + 熔斷降級</td><td><span class="pill p0">P0</span></td></tr>
+    <tr><td>法遵定性風險</td><td>挑戰費被認定為受規管勸誘</td><td>上線前法遵定案（Q-01，kill switch）</td><td><span class="pill p0">P0</span></td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ============ 18 ============ -->
+<h2 id="s18"><span class="num">18</span>Rollout / Migration / Rollback</h2>
+<ul class="tight">
+  <li><strong>Rollout：</strong>先單一營運區、單一帳戶規模灰度上線；規則引擎先影子模式（只判不強平）跑對照，確認判定正確再開強平。</li>
+  <li><strong>Migration：</strong>新產品無存量資料遷移；僅需接既有 KYC 與交易帳戶。</li>
+  <li><strong>Rollback：</strong>強平誤判率或延遲超閾 → 回退至影子模式並凍結新挑戰售出；已售帳戶維持，人工複核。</li>
+  <li><strong>Feature flag：</strong>強平開關、一致性規則開關、對沖分潤開關獨立可控。</li>
+</ul>
+
+<!-- ============ 19 ============ -->
+<h2 id="s19"><span class="num">19</span>MVP / Roadmap / Complexity</h2>
+<div class="box decision"><span class="lbl">複雜度標注原則</span><p>只標低/中/高，不做人天估算（工時是工程職責）。複雜度分五維：產品邏輯 / 整合 / 資料 / 風險 / 交付依賴。</p></div>
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th>模組</th><th>產品邏輯</th><th>整合</th><th>風險</th><th>綜合</th></tr></thead>
+  <tbody>
+    <tr><td>規則引擎（獲利/回撤/一致性）</td><td>高</td><td>中</td><td>高</td><td><strong>高</strong></td></tr>
+    <tr><td>即時風控 + tick 級強平</td><td>中</td><td>高</td><td>高</td><td><strong>高</strong></td></tr>
+    <tr><td>進度儀表板（唯讀鏡像）</td><td>低</td><td>中</td><td>中</td><td>中</td></tr>
+    <tr><td>反濫用（跨帳戶偵測）</td><td>高</td><td>中</td><td>高</td><td><strong>高</strong></td></tr>
+    <tr><td>金融級後台（§10）</td><td>中</td><td>中</td><td>高</td><td>中高</td></tr>
+    <tr><td>行銷著陸頁</td><td>低</td><td>低</td><td>低</td><td>低</td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ============ 20 ============ -->
+<h2 id="s20"><span class="num">20</span>UAT &amp; Release Readiness</h2>
+<ul class="tight">
+  <li>☐ 每個功能都有 AC，且 Given 含具體數值</li>
+  <li>☐ 邊界值全覆蓋（=門檻、跳空跨越、同 tick 雙觸發）</li>
+  <li>☐ 影子模式判定與人工對照一致率達標</li>
+  <li>☐ 強平延遲 P95 &lt; 500ms 實測通過</li>
+  <li>☐ 跨帳戶對沖偵測以測試帳戶驗證可攔截</li>
+  <li>☐ §10 後台安全控制全數落地（含四眼覆核）</li>
+  <li>☐ 違規快照可調閱、可作為爭議舉證</li>
+  <li>☐ 法遵定性（Q-01）已定案</li>
+</ul>
+
+<p class="foot">ABC Prop Challenge PRD · v0.1 · Draft · 以 enterprise-prd-writer 產出 · 所有未給定數值均為 Assumption</p>
+
+</div>
+</body>
+</html>
