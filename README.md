@@ -81,9 +81,9 @@ Out of Scope）與後台安全基礎版，快速產出。與企業版共用一�
 
 `examples/` 裡是用這組 skill 真的產出的 PRD，直接在瀏覽器打開即可：
 
-- **[`cex-withdrawal-prd.html`](examples/cex-withdrawal-prd.html)** — 中心化交易所「提現模組」PRD。
+- **[`cex-withdrawal-prd.html`](https://skinnerlee1225.github.io/enterprise-prd-toolkit/examples/cex-withdrawal-prd.html)** — 中心化交易所「提現模組」PRD。
   三級審核、冷熱錢包、四眼放款、AML、複式記帳冪等。展示金融級後台安全與 Edge Case 深度。
-- **[`abc-prop-challenge-prd.html`](examples/abc-prop-challenge-prd.html)** — 自營交易挑戰賽 PRD。
+- **[`abc-prop-challenge-prd.html`](https://skinnerlee1225.github.io/enterprise-prd-toolkit/examples/abc-prop-challenge-prd.html)** — 自營交易挑戰賽 PRD。
   展示「探路模式 → 企業 PRD」的完整流程，含系統規則、風險與濫用分析。
 
 > 兩份都是單一 HTML 檔、含常駐目錄側欄與捲動高亮，離線可讀。
