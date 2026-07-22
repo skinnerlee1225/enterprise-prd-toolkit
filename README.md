@@ -1,5 +1,7 @@
 # Enterprise PRD Toolkit
 
+**繁體中文** · [English](https://github.com/skinnerlee1225/enterprise-prd-toolkit/blob/main/README.en.md)
+
 > 把「金融級產品需求文件」的方法論，工程化成一組 Claude Skills。
 > 從一句想法，到工程師能直接開發、QA 能直接寫測試的施工藍圖。
 
